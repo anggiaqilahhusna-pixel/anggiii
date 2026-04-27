@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Hari Ulang Tahun!</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe4e1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 400px;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 24px;
+        }
+
+        p {
+            color: #555;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            position: relative;
+            height: 60px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            position: absolute;
+            transition: 0.1s ease;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #4caf50;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎉 Selamat Hari Ulang Tahun! 🎂</h1>
+        <p>Sebagai kado spesial, mau kah kamu top up kan saya diamond? 💎</p>
+        
+        <div class="btn-group">
+            <button id="yesBtn" onclick="celebrate()">Mau!</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">Gak.</button>
+        </div>
+
+        <div id="message">
+            Terima kasih! Ditunggu ya diamond-nya! 😉✨
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // Menghitung batas area agar tombol tidak keluar layar
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            // Mengubah posisi tombol secara absolut
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            const message = document.getElementById('message');
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+
+            message.style.display = 'block';
+            noBtn.style.display = 'none'; // Menghilangkan tombol No setelah Yes ditekan
+            yesBtn.style.transform = 'scale(1.2)';
+            
+            alert("Yeay! Terima kasih banyak! Kamu yang terbaik! 💎✨");
+        }
+    </script>
+</body>
+</html>
